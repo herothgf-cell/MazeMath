@@ -1,3 +1,5 @@
+> **2026-12-01 안내:** 모바일 웹판(모모의 공방 모험)은 [herothgf-cell/Good](https://github.com/herothgf-cell/Good)의 `games/mazemath/`로 옮겼고, 플레이 주소는 https://herothgf-cell.github.io/Good/game/ 입니다. 이 저장소의 `Web/Instant`는 옮기기 전 기록으로 남겨 두며 더 이상 배포하지 않습니다. Unity 본편은 이 저장소에 보관합니다.
+
 # MazeMath — 모모의 숫자 미로
 
 **Unity 2022.3.62f2 / main / Native development**

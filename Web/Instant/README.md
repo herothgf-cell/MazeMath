@@ -1,3 +1,5 @@
+> 이 폴더는 보관용입니다. 현재 소스와 배포는 herothgf-cell/Good 의 `games/mazemath/`에 있습니다.
+
 # 모모의 공방 모험 — 모바일 웹 15.2
 
 플레이: https://herothgf-cell.github.io/MazeMath/

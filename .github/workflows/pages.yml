@@ -1,9 +1,11 @@
 name: deploy-pages
+# The playable mobile web game moved to herothgf-cell/Good (games/mazemath), published at
+# https://herothgf-cell.github.io/Good/game/. This site now only points players to the new address.
 on:
   push:
     branches: [main]
     paths:
-      - 'Web/Instant/**'
+      - 'Web/Redirect/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -19,34 +21,17 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Legacy modular rule regression
-        run: node --test Web/Instant/core.test.cjs
-      - name: Build exact 15.2 mobile release
-        run: node Web/Instant/quiz/build.cjs
-      - name: Verify generated quiz rules, migration and all chapter routes
-        run: node --test Web/Instant/quiz/*.test.cjs
-      - name: Install browser test tools
+      - name: Redirect page points at the new game address
         run: |
-          npm install --no-save --ignore-scripts playwright@1.63.0
-          npx playwright install --with-deps chromium webkit
-      - name: Verify continuous quizzes and HTTP saves in Chromium and WebKit
-        run: node Web/Instant/quiz/browser.cjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pages-mobile-verification
-          path: TestResults/quiz
-          if-no-files-found: ignore
+          grep -q 'url=https://herothgf-cell.github.io/Good/game/' Web/Redirect/index.html
+          grep -q 'href="https://herothgf-cell.github.io/Good/game/"' Web/Redirect/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: Web/Redirect
 
   deploy:
     environment:
